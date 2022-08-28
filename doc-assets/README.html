@@ -1,0 +1,78 @@
+<link href="assets/styling.css" rel="stylesheet" />
+<h1 id="slds-dynamic-lookup-component">SLDS-Dynamic-Lookup-Component</h1>
+<p>A package with a component that can be easily used to create lookup fields on VF page using Salesforce Lightning Design System(SLDS)   </p>
+<p>Author <a href="http://blog.lkatney.com/about/">Lakshay Katney</a></p>
+<h2 id="setup">Setup</h2>
+<ol>
+<li>This repo is ready to deploy package in any Salesforce organization. Use any metadata tool to deploy it</li>
+<li>There is an unmanaged version of this package too. Use below links to install it<br><strong><a href="https://test.salesforce.com/packaging/installPackage.apexp?p0=04t280000003LDx">Sandbox</a></strong><br><strong><a href="https://login.salesforce.com/packaging/installPackage.apexp?p0=04t280000003LDx">Production/Developer</a></strong></li>
+</ol>
+<h2 id="usage">Usage</h2>
+<p>On VF page, just add a static resource and component with appropriate attributes</p>
+<p><strong>Static Resource</strong></p>
+<pre><code>&lt;apex:includeScript value=&quot;{!$Resource.SLDSDynamicLookupScript}&quot;/&gt;
+</code></pre>
+<p><strong>Component Usage</strong></p>
+<pre><code>&lt;c:SLDSDynamicLookup ObjectApiName=&quot;User&quot; DisplayFieldApiNames=&quot;Username,Name&quot; DisplayFieldsPattern=&quot;Name - Username&quot;  photo=&quot;field-&gt;smallPhotoUrl&quot; LabelName=&quot;Set User&quot; SetValueToField=&quot;{!con.OwnerId}&quot;/&gt;
+</code></pre>
+<h2 id="attributes-usage">Attributes Usage</h2>
+<table>
+<thead>
+<tr>
+<th align="center">Attribute</th>
+<th align="center">Requirement</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>ObjectApiName</strong></td>
+<td align="center">Required</td>
+<td align="left">Api name of component on which search should happen.</td>
+</tr>
+<tr>
+<td align="center"><strong>DisplayFieldApiNames</strong></td>
+<td align="center">Required</td>
+<td align="left">Attribute to get fields Api Names whose value needs to be displayed while searching. These are seperated by comma. For example : &#39;firstname,lastname&#39;</td>
+</tr>
+<tr>
+<td align="center"><strong>LabelName</strong></td>
+<td align="center">Required</td>
+<td align="left">Attribute to display label along with custom lookup field made by this component</td>
+</tr>
+<tr>
+<td align="center"><strong>SetValueToField</strong></td>
+<td align="center">Required</td>
+<td align="left">Attribute that will tell where to put selected value. Also populates the default value if field has value.</td>
+</tr>
+<tr>
+<td align="center"><strong>DisplayFieldsPattern</strong></td>
+<td align="center">Optional</td>
+<td align="left">Attribute to get pattern to display value.You can combine two fields with pattern.  For example : &#39;firstname - lastname&#39;. By default it will take pattern as comma seperated fields</td>
+</tr>
+<tr>
+<td align="center"><strong>photo</strong></td>
+<td align="center">Optional</td>
+<td align="left">Attribute that will tell if photo needs to be added to records while searching.  For fields to be used, pattern should be &#39;field-&gt;fieldAPiName&#39;. For url, pattern should be &#39;url-&gt;pathofimage&#39;</td>
+</tr>
+<tr>
+<td align="center"><strong>FilterOn</strong></td>
+<td align="center">Optional</td>
+<td align="left">Attribute that will filter the list of records in results</td>
+</tr>
+<tr>
+<td align="center"><strong>RenderOnComplete</strong></td>
+<td align="center">Optional</td>
+<td align="left">Attribute that will run an action function/javascript on complete</td>
+</tr>
+</tbody></table>
+<h2 id="screenshots">Screenshots</h2>
+<p><img src="/doc-assets/images/Demo1.png" alt="Demo"><br><img src="/doc-assets/images/Demo2.png" alt="Demo"><br><img src="/doc-assets/images/Demo3.png" alt="Demo"><br><img src="/doc-assets/images/Demo4.png" alt="Demo">  </p>
+<h2 id="versions">Versions</h2>
+<h3 id="version-14">Version 1.4</h3>
+<p>Introduction of dependent lookups<br>Allow filters on lookups on basis of parent lookup</p>
+<h3 id="version-13">Version 1.3</h3>
+<h5 id="improvements">Improvements</h5>
+<p>Allow default values to show if passed  </p>
+<h3 id="version-12">Version 1.2</h3>
+<p>First version to add lookup fields in SLDS styling on Visual force pages  </p>
+

@@ -1,0 +1,32 @@
+export default [
+    {
+        "title": "Home",
+        "fileName": "index.html",
+        "text": "Home SLDS-Dynamic-Lookup-Component A package with a component that can be easily used to create lookup fields on VF page using Salesforce Lightning Design System(SLDS) Author Lakshay Katney Setup This repo is ready to deploy package in any Salesforce organization. Use any metadata tool to deploy it There is an unmanaged version of this package too. Use below links to install itSandbox  Production/Developer Usage On VF page, just add a static resource and component with appropriate attributes Static Resource <apex:includeScript value=\"{!$Resource.SLDSDynamicLookupScript}\"/> Component Usage <c:SLDSDynamicLookup ObjectApiName=\"User\" DisplayFieldApiNames=\"Username,Name\" DisplayFieldsPattern=\"Name - Username\"  photo=\"field->smallPhotoUrl\" LabelName=\"Set User\" SetValueToField=\"{!con.OwnerId}\"/> Attributes Usage Attribute Requirement Description ObjectApiName Required Api name of component on which search should happen. DisplayFieldApiNames Required Attribute to get fields Api Names whose value needs to be displayed while searching. These are seperated by comma. For example : 'firstname,lastname' LabelName Required Attribute to display label along with custom lookup field made by this component SetValueToField Required Attribute that will tell where to put selected value. Also populates the default value if field has value. DisplayFieldsPattern Optional Attribute to get pattern to display value.You can combine two fields with pattern.  For example : 'firstname - lastname'. By default it will take pattern as comma seperated fields photo Optional Attribute that will tell if photo needs to be added to records while searching.  For fields to be used, pattern should be 'field->fieldAPiName'. For url, pattern should be 'url->pathofimage' FilterOn Optional Attribute that will filter the list of records in results RenderOnComplete Optional Attribute that will run an action function/javascript on complete Screenshots Versions Version 1.4 Introduction of dependent lookupsAllow filters on lookups on basis of parent lookup Version 1.3 Improvements Allow default values to show if passed Version 1.2 First version to add lookup fields in SLDS styling on Visual force pages"
+    },
+    {
+        "title": "SDLSLookupComponentDemo",
+        "fileName": "SDLSLookupComponentDemo.html",
+        "text": "SDLSLookupComponentDemo Signature public class SDLSLookupComponentDemo"
+    },
+    {
+        "title": "SLDSDynamicLookupController",
+        "fileName": "SLDSDynamicLookupController.html",
+        "text": "SLDSDynamicLookupController Signature public class SLDSDynamicLookupController SLDSDynamicLookupController Properties Name Signature displayPattern public String displayPattern displayValue public String displayValue fieldApiNames public String fieldApiNames filters public String filters label public String label objectLabelPlural public String objectLabelPlural objectName public String objectName photoUrl public String photoUrl photoValue public String photoValue setField public String setField uniqueComponentId public String uniqueComponentId SLDSDynamicLookupController Methods createWhereClauseFromFilters(queryFilters) search(objectName, displayFieldNames, fieldsPattern, photoValue, searchText, recordId, queryFilters) Remote action method to send list of records createWhereClauseFromFilters(queryFilters) Signature private static String createWhereClauseFromFilters(String queryFilters) search(objectName, displayFieldNames, fieldsPattern, photoValue, searchText, recordId, queryFilters) Remote action method to send list of records Signature @RemoteAction public static List<Wrapper> search(String objectName, String displayFieldNames, String fieldsPattern, String photoValue,String searchText, String recordId, String queryFilters) Parameters searchText Returns List<Wrapper> SLDSDynamicLookupController.Wrapper WRAPPER ************************************** Signature public class Wrapper SLDSDynamicLookupController.Wrapper Properties Name Signature displayValue public String displayValue photoUrl public String photoUrl recordId public Id recordId SLDSDynamicLookupController.Wrapper Constructors Wrapper(recordId, displayValue, photoUrl) Wrapper(recordId, displayValue, photoUrl) Signature public Wrapper(Id recordId, String displayValue, String photoUrl)"
+    },
+    {
+        "title": "SLDSDynamicLookupControllerTest",
+        "fileName": "SLDSDynamicLookupControllerTest.html",
+        "text": "SLDSDynamicLookupControllerTest Signature @isTest private class SLDSDynamicLookupControllerTest SLDSDynamicLookupControllerTest Properties Name Signature USERNAME private static String USERNAME SLDSDynamicLookupControllerTest Methods generateObjectLabelPluralTest() generateUniqueComponentIdTest() loadComponentTest() searchTest() setupUser() generateObjectLabelPluralTest() Signature private static testMethod void generateObjectLabelPluralTest() generateUniqueComponentIdTest() Signature private static testMethod void generateUniqueComponentIdTest() loadComponentTest() Signature private static testmethod void loadComponentTest() searchTest() Signature private static testmethod void searchTest() setupUser() Signature private static testMethod User setupUser()"
+    },
+    {
+        "title": "SLDSLookupComponentDemoController",
+        "fileName": "SLDSLookupComponentDemoController.html",
+        "text": "SLDSLookupComponentDemoController Signature public class SLDSLookupComponentDemoController SLDSLookupComponentDemoController Properties Name Signature con public contact con oppId public String oppId SLDSLookupComponentDemoController Constructors SLDSLookupComponentDemoController() Constructor SLDSLookupComponentDemoController() Constructor Signature public SLDSLookupComponentDemoController() SLDSLookupComponentDemoController Methods createRecord() Method to create a record createRecord() Method to create a record Signature public pagereference createRecord()"
+    },
+    {
+        "title": "SLDSLookupComponentDemoControllerTest",
+        "fileName": "SLDSLookupComponentDemoControllerTest.html",
+        "text": "SLDSLookupComponentDemoControllerTest Signature @isTest public class SLDSLookupComponentDemoControllerTest SLDSLookupComponentDemoControllerTest Methods createRecordTest() createRecordTest() Signature public static testmethod void createRecordTest()"
+    }
+];

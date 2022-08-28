@@ -1,0 +1,15 @@
+{
+	"orgName": "Action Plans",
+	"edition": "Developer",
+	"hasSampleData": true,
+	"description": "Developer Edition Scratch org for Action Plans",
+	"features": ["EnableSetPasswordInApi", "OrderSaveLogicEnabled"],
+	"settings": {
+		"lightningExperienceSettings": {
+			"enableS1DesktopEnabled": true
+		},
+		"orderSettings": {
+			"enableOrders": true
+		}
+	}
+}
