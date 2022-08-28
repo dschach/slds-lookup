@@ -21,14 +21,14 @@
 		"apex:local:start": "node node_modules/prettier-plugin-apex/bin/start-apex-server.js",
 		"apex:local:stop": "node node_modules/prettier-plugin-apex/bin/stop-apex-server.js",
 		"apex:test:local": "rm -rf testresults && sfdx force:apex:test:run -l RunLocalTests -d testresults -r human -c",
-		"pmd:scan:csv": "$HOME/pmd/bin/run.sh pmd -d sfdx-source -R pmd/ruleset.xml -f csv -r pmd/pmd.csv --cache .pmdCache --short-names",
-		"pmd:scan:deploy:csv": "$HOME/pmd/bin/run.sh pmd -d sfdx-source -R pmd/deployRules.xml -f csv -r pmd/deploy.csv --cache .pmdCache --short-names",
-		"prettier:apex:local": "prettier --apex-standalone-parser built-in --write \"sfdx-source/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
+		"pmd:scan:csv": "$HOME/pmd/bin/run.sh pmd -d force-app -R pmd/ruleset.xml -f csv -r pmd/pmd.csv --cache .pmdCache --short-names",
+		"pmd:scan:deploy:csv": "$HOME/pmd/bin/run.sh pmd -d force-app -R pmd/deployRules.xml -f csv -r pmd/deploy.csv --cache .pmdCache --short-names",
+		"prettier:apex:local": "prettier --apex-standalone-parser built-in --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
 		"cleanup:docs": "prettier --write \"docs/*.html\"",
-		"prettier:package": "prettier --write \"sfdx-source/**/*.{cls,component,page,trigger}\"",
-		"prettier:verify:apex:local": "prettier --apex-standalone-parser built-in --list-different \"sfdx-source/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
-		"prettier:verify": "prettier --list-different \"sfdx-source/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
-		"prettier": "prettier --write \"sfdx-source/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
+		"prettier:package": "prettier --write \"force-app/**/*.{cls,component,page,trigger}\"",
+		"prettier:verify:apex:local": "prettier --apex-standalone-parser built-in --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
+		"prettier:verify": "prettier --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
+		"prettier": "prettier --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
 		"postinstall": "husky install",
 		"build": ". scripts/packagedev/build.sh",
 		"blankorg": ". scripts/packagedev/blankorg.sh",
@@ -50,21 +50,21 @@
 		"@salesforce/eslint-plugin-lightning": "^1.0.0",
 		"@salesforce/sfdx-lwc-jest": "^1.1.2",
 		"auto-changelog": "^2.4.0",
-		"eslint": "^8.22.0",
+		"eslint": "^8.23.0",
 		"eslint-plugin-import": "^2.26.0",
-		"eslint-plugin-jest": "^26.8.3",
+		"eslint-plugin-jest": "^26.8.7",
 		"fx": "^20.0.2",
 		"husky": "^8.0.1",
 		"lint-staged": "^13.0.3",
-		"marked": "^4.0.18",
+		"marked": "^4.0.19",
 		"prettier": "^2.7.1",
 		"prettier-plugin-apex": "^1.10.0"
 	},
 	"lint-staged": {
-		"sfdx-source/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}": [
+		"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}": [
 			"prettier --write"
 		],
-		"sfdx-source/**/{aura,lwc}/**": [
+		"force-app/**/{aura,lwc}/**": [
 			"eslint"
 		],
 		"docs/assets/*.css": [

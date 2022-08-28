@@ -12,8 +12,8 @@ echo "Deploying unmanaged main metadata"
 sfdx force:source:deploy -p force-app --tracksource
 
 # To install sample action plan template
-echo "Loading sample data"
-sfdx force:apex:execute -f ./data/sample-data.apex
+#echo "Loading sample data"
+#sfdx force:apex:execute -f ./data/sample-data.apex
 
 echo "opening org"
 sfdx force:org:open
