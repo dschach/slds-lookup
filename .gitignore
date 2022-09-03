@@ -69,10 +69,7 @@ tmp
 **/layouts/Account*
 **/layouts/Task*
 
-!**/Account-Account %28Action Plans%29 Layout.layout-meta.xml
-!**/Task-Task ActionPlans Layout.layout-meta.xml
 **/objects/Activity
-!**/objects/Activity/fields/TaskAPTask__c.field-meta.xml
 **/objects/Account
 **/objects/Contact
 **/objects/Contract
@@ -83,14 +80,6 @@ tmp
 !**/webLinks/**
 force-app/main/default/flows/**
 force-app/main/default/reports/**
-
-# Action Plans Objects
-!**/objects/ActionPlan__c/**
-!**/objects/ActionPlanTemplate__c/**
-!**/objects/APTask__c/**
-!**/objects/APTemplateTask__c/**
-!**/objects/Weekend_Day__mdt/**
-!**/objects/Action_Plans_Settings__c/**
 
 # Other Salesforce Metadata
 **Custom_Object**

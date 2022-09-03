@@ -28,7 +28,7 @@ If applicable, add screenshots to help explain your problem.
  
  - Browser [e.g. chrome, safari]
  
- - Action Plans Version (e.g. 4.0.1) (See Setup > Installed Packages)
+ - SLDS Lookup Version (e.g. 4.0.1) (See Setup > Installed Packages)
 
  - Salesforce UI
  - [ ] Classic

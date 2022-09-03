@@ -1,8 +1,8 @@
 {
-	"orgName": "Action Plans",
+	"orgName": "SLDS Lookup",
 	"edition": "Developer",
 	"hasSampleData": true,
-	"description": "Developer Edition org requirements for Action Plans Installation",
+	"description": "Developer Edition org requirements for SLDS Lookup Installation",
 	"features": ["EnableSetPasswordInApi"],
 	"settings": {
 		"lightningExperienceSettings": {

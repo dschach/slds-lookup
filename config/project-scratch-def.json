@@ -1,8 +1,8 @@
 {
-	"orgName": "Action Plans",
+	"orgName": "SLDS Lookup",
 	"edition": "Developer",
 	"hasSampleData": true,
-	"description": "Developer Edition Scratch org for Action Plans",
+	"description": "Developer Edition Scratch org for SLDS Lookup",
 	"features": ["EnableSetPasswordInApi", "OrderSaveLogicEnabled"],
 	"settings": {
 		"lightningExperienceSettings": {

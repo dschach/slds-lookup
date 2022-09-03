@@ -4,9 +4,6 @@
 echo "Pushing source..."
 sfdx force:source:deploy -p force-app --tracksource
 
-# To install additional sample Accounts/Contacts
-# sfdx force:data:tree:import -p ./data/action-plan-data-plan.json
-
 # To install sample action plan template
 echo "Adding sample data"
 sfdx force:apex:execute -f ./data/sample-data.apex

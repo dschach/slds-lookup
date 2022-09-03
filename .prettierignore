@@ -15,7 +15,6 @@ doc-assets/*.js
 docs/assets/*.js
 *meta.xml
 data/
-**/staticresources/ActionPlan_Resources/js/jquery*.js
 
 # Exclude project config
 sfdx-project.json

@@ -29,14 +29,10 @@ jsconfig.json
 **/layouts/Account*
 **/layouts/Task*
 **/objects/Account/*.xml
-!**/Account-Account %28Action Plans%29 Layout.layout-meta.xml
-!**/Task-Task ActionPlans Layout.layout-meta.xml
 force-app/main/default/flows/**
 force-app/main/default/reports/**
 
 # !**objects/Account/webLinks/
-!*Action_Plan.webLink-meta.xml
-!*Action_Plans.webLink-meta.xml
 
 # Prevent org changes from being included in local project
 Admin.profile
