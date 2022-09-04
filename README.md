@@ -1,3 +1,5 @@
+[![On Push](https://github.com/dschach/slds-lookup/actions/workflows/ci.yml/badge.svg)](https://github.com/dschach/slds-lookup/actions/workflows/ci.yml)
+
 # SLDS-Dynamic-Lookup-Component
 A package with a component that can be easily used to create lookup fields on VF page using Salesforce Lightning Design System(SLDS)   
 
