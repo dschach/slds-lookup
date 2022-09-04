@@ -17,7 +17,7 @@ export default [
     {
         "title": "SLDSDynamicLookupControllerTest",
         "fileName": "SLDSDynamicLookupControllerTest.html",
-        "text": "SLDSDynamicLookupControllerTest Signature @isTest private class SLDSDynamicLookupControllerTest SLDSDynamicLookupControllerTest Properties Name Signature TestuserName private static String TestuserName SLDSDynamicLookupControllerTest Methods generateObjectLabelPluralTest() generateUniqueComponentIdTest() loadComponentTest() searchTest() setupUser() generateObjectLabelPluralTest() Signature @isTest private static void generateObjectLabelPluralTest() generateUniqueComponentIdTest() Signature @isTest private static void generateUniqueComponentIdTest() loadComponentTest() Signature @isTest private static void loadComponentTest() searchTest() Signature @isTest private static void searchTest() setupUser() Signature private static User setupUser()"
+        "text": "SLDSDynamicLookupControllerTest Signature @isTest private class SLDSDynamicLookupControllerTest SLDSDynamicLookupControllerTest Properties Name Signature testuserName private static String testuserName SLDSDynamicLookupControllerTest Methods generateObjectLabelPluralTest() generateUniqueComponentIdTest() loadComponentTest() searchTest() setupUser() generateObjectLabelPluralTest() Signature @isTest private static void generateObjectLabelPluralTest() generateUniqueComponentIdTest() Signature @isTest private static void generateUniqueComponentIdTest() loadComponentTest() Signature @isTest private static void loadComponentTest() searchTest() Signature @isTest private static void searchTest() setupUser() Signature private static User setupUser()"
     },
     {
         "title": "SLDSLookupComponentDemoController",
@@ -27,6 +27,6 @@ export default [
     {
         "title": "SLDSLookupComponentDemoControllerTest",
         "fileName": "SLDSLookupComponentDemoControllerTest.html",
-        "text": "SLDSLookupComponentDemoControllerTest Signature @isTest public class SLDSLookupComponentDemoControllerTest SLDSLookupComponentDemoControllerTest Methods createRecordTest() createRecordTest() Signature public static testMethod void createRecordTest()"
+        "text": "SLDSLookupComponentDemoControllerTest Signature @isTest public class SLDSLookupComponentDemoControllerTest SLDSLookupComponentDemoControllerTest Methods createRecordTest() createRecordTest() Signature @IsTest public static void createRecordTest()"
     }
 ];

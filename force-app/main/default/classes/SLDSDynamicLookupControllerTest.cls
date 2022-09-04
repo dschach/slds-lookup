@@ -1,6 +1,6 @@
 @isTest
 private class SLDSDynamicLookupControllerTest {
-	private static String TestuserName = 'SLDSDemoUser@lkatney.com';
+	private static String testuserName = 'SLDSDemoUser@lkatney.com';
 
 	@isTest
 	private static void generateObjectLabelPluralTest() {

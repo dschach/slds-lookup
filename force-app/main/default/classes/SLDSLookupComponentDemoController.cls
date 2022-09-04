@@ -6,7 +6,9 @@ public class SLDSLookupComponentDemoController {
 	 * Constructor
 	 **/
 	public SLDSLookupComponentDemoController() {
-		con = new Contact(AccountId = '00128000006QbVK', OwnerId = '00528000000MB72');
+		Account a = new Account(Name = 'test Acct');
+		insert a;
+		con = new Contact(AccountId = a.Id);
 	}
 
 	/**
