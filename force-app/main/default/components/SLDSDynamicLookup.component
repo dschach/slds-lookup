@@ -52,7 +52,10 @@
 
 					<!-- section to display input field for search-->
 					<div id="input-text" style="display: {!IF(displayValue == null, 'block', 'none')}">
-						<apex:image url="{!URLFOR($Asset.SLDS, '/assets/icons/utility/search_60.png')}" styleclass="slds-input__icon slds-icon-text-default" />
+						<svg class="slds-icon slds-icon_x-small slds-icon-text-default" aria-hidden="true">
+							<use href="{!URLFOR($Asset.SLDS, 'assets/icons/utility-sprite/svg/symbols.svg#search')}"></use>
+						</svg>
+						<!-- <apex:image url="{!URLFOR($Asset.SLDS, '/assets/icons/utility/search_60.png')}" styleclass="slds-input__icon slds-icon-text-default" /> -->
 						<input
 							id="lookup"
 							class="slds-input"
@@ -70,11 +73,14 @@
 			<!-- section to display searched results-->
 			<div class="slds-lookup__menu" role="listbox" id="list-box" style="display: none">
 				<div class="slds-lookup__item">
-					<apex:image
+					<svg class="slds-icon slds-icon_x-small slds-icon-text-default" aria-hidden="true">
+						<use href="{!URLFOR($Asset.SLDS, 'assets/icons/utility-sprite/svg/symbols.svg#search')}"></use>
+					</svg>
+					<!-- <apex:image
 						url="{!URLFOR($Asset.SLDS, '/assets/icons/utility/search_60.png')}"
 						styleClass="slds-icon slds-icon-text-default slds-icon--small"
 						width="20px"
-						height="20px" />
+						height="20px" /> -->
 					<span id="search-text-info" style="display: inline"></span>
 				</div>
 				<ul class="slds-lookup__list" role="presentation" id="record-list"></ul>

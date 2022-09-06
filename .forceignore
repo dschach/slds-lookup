@@ -35,7 +35,7 @@ force-app/main/default/reports/**
 # !**objects/Account/webLinks/
 
 # Prevent org changes from being included in local project
-Admin.profile
+*.profile
 Activities.settings
 Security.settings
 TaskStatus.standardValueSet
