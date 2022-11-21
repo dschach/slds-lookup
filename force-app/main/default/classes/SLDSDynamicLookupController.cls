@@ -1,4 +1,4 @@
-public class SLDSDynamicLookupController {
+public inherited sharing class SLDSDynamicLookupController {
 	/*
 	 * public variables
 	 **/

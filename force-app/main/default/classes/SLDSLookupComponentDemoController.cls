@@ -1,14 +1,14 @@
 public class SLDSLookupComponentDemoController {
 	public contact con { get; set; }
 	public String oppId { get; set; }
+	public Account a { get; set; }
 
 	/**
 	 * Constructor
 	 **/
 	public SLDSLookupComponentDemoController() {
-		Account a = new Account(Name = 'test Acct');
-		insert a;
-		con = new Contact(AccountId = a.Id);
+		a = new Account(Name = 'test Acct');
+		con = new Contact(Account = a);
 	}
 
 	/**
