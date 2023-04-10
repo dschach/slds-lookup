@@ -48,7 +48,7 @@
 		"eslint": "^8.37.0",
 		"eslint-plugin-import": "^2.27.5",
 		"eslint-plugin-jest": "^27.2.1",
-		"fx": "^20.0.2",
+		"fx": "^24.1.0",
 		"husky": "^8.0.3",
 		"lint-staged": "^13.2.1",
 		"marked": "^4.3.0",
