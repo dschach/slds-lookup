@@ -9,7 +9,7 @@ on:
       - 'force-app/**'
       - 'pmd/**'
       - 'config/**'
-      - '.github/workflows'
+      - '.github/workflows/**'
   pull_request:
     types: [edited, opened, synchronize, reopened, review_requested]
 
@@ -61,4 +61,4 @@ jobs:
 
       # Run PMD scan
       - name: 'Run PMD scan'
-        run: ~/pmd/bin/pmd check -d force-app -R pmd/deployRules.xml -f text --cache .pmdCache -min 2
+        run: ~/pmd/bin/pmd check --dir force-app --rulesets pmd/deployRules.xml --format text --cache .pmdCache --minimum-priority "Medium Low"
