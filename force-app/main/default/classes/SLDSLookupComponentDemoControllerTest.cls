@@ -1,3 +1,4 @@
+@SuppressWarnings('PMD')
 @isTest
 public class SLDSLookupComponentDemoControllerTest {
 	@IsTest

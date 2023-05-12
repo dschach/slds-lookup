@@ -1,4 +1,7 @@
-public class SLDSLookupComponentDemoController {
+/**
+ *
+ */
+public inherited sharing class SLDSLookupComponentDemoController {
 	public contact con { get; set; }
 	public String oppId { get; set; }
 	public Account a { get; set; }
@@ -13,9 +16,10 @@ public class SLDSLookupComponentDemoController {
 
 	/**
 	 * Method to create a record
+	 * @return PageReference
 	 **/
-	public pagereference createRecord() {
+	public PageReference createRecord() {
 		insert con;
-		return new pagereference('/' + con.Id);
+		return new PageReference('/' + con.Id);
 	}
 }

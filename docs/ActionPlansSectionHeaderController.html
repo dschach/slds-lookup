@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SLDS Lookup code documentation</title>
+    <meta charset="UTF-8" />
+    <script type="module" src="./assets/index.js"></script>
+    <script type="module" src="./assets/search-idx.js"></script>
+    <script type="module" src="./assets/search.js"></script>
+    <script charset="UTF-8" src="./assets/highlight.js"></script>
+    <script charset="UTF-8" src="./assets/mark.js"></script>
+    <script charset="UTF-8" src="./assets/lunr.js"></script>
+    <link rel="stylesheet" href="./assets/highlight.css" />
+    <link rel="stylesheet" type="text/css" href="./assets/index.css" />
+    <link rel="shortcut icon" type="image/png" href="./assets/favicon.png" />
+  </head>
+
+  <body>
+    <div id="side-bar">
+      <div id="logo-container">
+        <div class="title">SLDS Lookup code documentation</div>
+        <img src="assets/logo.png" />
+        <div class="subtitle">Documentation for <a target="_blank" rel="noopener noreferrer" href="https://github.com/dschach/slds-lookup">SLDS Lookup</a></div>
+      </div>
+      <div id="search-wrapper">
+        <div class="search-icon"></div>
+        <input id="search-input" type="text" autocomplete="off" placeholder="Search..." />
+      </div>
+      <ul id="search-results" class=""></ul>
+      <div class="navbar">
+        <nav role="navigation">
+          <a class="nav-header" id="home" href="javascript:void(0)" onclick="goToLocation('index.html');"> Home </a>
+          <details id="Miscellaneous" class="group-name">
+            <summary id="header-Miscellaneous" class="nav-header">
+              <span>Miscellaneous</span>
+            </summary>
+            <ul>
+              <!-- menu items -->
+              <li
+                title="ActionPlansDynamicLookupController"
+                id="item-ActionPlansDynamicLookupController"
+                class="nav-item class"
+                onclick="goToLocation('ActionPlansDynamicLookupController.html');">
+                <a tabindex="1" href="javascript:void(0)">ActionPlansDynamicLookupController</a>
+              </li>
+              <li title="SLDSDynamicLookupController" id="item-SLDSDynamicLookupController" class="nav-item class" onclick="goToLocation('SLDSDynamicLookupController.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSDynamicLookupController</a>
+              </li>
+              <li
+                title="SLDSDynamicLookupControllerTest"
+                id="item-SLDSDynamicLookupControllerTest"
+                class="nav-item class"
+                onclick="goToLocation('SLDSDynamicLookupControllerTest.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSDynamicLookupControllerTest</a>
+              </li>
+              <li
+                title="SLDSLookupComponentDemoController"
+                id="item-SLDSLookupComponentDemoController"
+                class="nav-item class"
+                onclick="goToLocation('SLDSLookupComponentDemoController.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSLookupComponentDemoController</a>
+              </li>
+              <li
+                title="SLDSLookupComponentDemoControllerTest"
+                id="item-SLDSLookupComponentDemoControllerTest"
+                class="nav-item class"
+                onclick="goToLocation('SLDSLookupComponentDemoControllerTest.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSLookupComponentDemoControllerTest</a>
+              </li>
+            </ul>
+          </details>
+          <details id="Utilities" class="group-name">
+            <summary id="header-Utilities" class="nav-header">
+              <span>Utilities</span>
+            </summary>
+            <ul>
+              <!-- menu items -->
+              <li title="ActionPlansUtilities" id="item-ActionPlansUtilities" class="nav-item class" onclick="goToLocation('ActionPlansUtilities.html');">
+                <a tabindex="1" href="javascript:void(0)">ActionPlansUtilities</a>
+              </li>
+            </ul>
+          </details>
+          <details id="Visualforce" class="group-name">
+            <summary id="header-Visualforce" class="nav-header">
+              <span>Visualforce</span>
+            </summary>
+            <ul>
+              <!-- menu items -->
+              <li
+                title="ActionPlansSectionHeaderController"
+                id="item-ActionPlansSectionHeaderController"
+                class="nav-item class"
+                onclick="goToLocation('ActionPlansSectionHeaderController.html');">
+                <a tabindex="1" href="javascript:void(0)">ActionPlansSectionHeaderController</a>
+              </li>
+            </ul>
+          </details>
+        </nav>
+      </div>
+    </div>
+    <table id="content">
+      <tr>
+        <td class="scoping-panel">
+          Show: <input type="checkbox" checked="true" id="cbx-all" onclick="toggleAllScopes(this.checked);" /> <label for="cbx-all">All</label>&nbsp;&nbsp;
+          <input type="checkbox" checked="true" id="cbx-global" onclick="toggleScope('global', this.checked);" />
+          <label for="cbx-global"> global </label>&nbsp;&nbsp;<input type="checkbox" checked="true" id="cbx-public" onclick="toggleScope('public', this.checked);" />
+          <label for="cbx-public"> public </label>&nbsp;&nbsp;<input type="checkbox" checked="true" id="cbx-private" onclick="toggleScope('private', this.checked);" />
+          <label for="cbx-private"> private </label>&nbsp;&nbsp;<input type="checkbox" checked="true" id="cbx-testmethod" onclick="toggleScope('testmethod', this.checked);" />
+          <label for="cbx-testmethod"> testMethod </label>
+        </td>
+      </tr>
+      <tr>
+        <td class="doc-page">
+          <div class="section">
+            <h2 class="class-title top-level-type" id="ActionPlansSectionHeaderController">
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Go to source"
+                class="source-link"
+                href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L28">
+                ActionPlansSectionHeaderController
+              </a>
+            </h2>
+            <div class="class-container">
+              <div class="class-description">
+                Controller for the Section Header at the top of every VF page. <br />Determines the icon for the page object <br />Code adapted from
+                <a target="_blank" rel="noopener noreferrer" href="https://salesforce.stackexchange.com/questions/116688/lightning-get-sobject-tab-icon">StackExchange</a>
+              </div>
+              <div class="class-subtitle">Signature</div>
+
+              <div class="class-signature">public inherited sharing class ActionPlansSectionHeaderController</div>
+              <div class="class-subtitle">See</div>
+              <div class="class-subtitle-description">
+                <a target="_blank" rel="noopener noreferrer" href="https://salesforce.stackexchange.com/questions/116688/lightning-get-sobject-tab-icon"
+                  >https://salesforce.stackexchange.com/questions/116688/lightning-get-sobject-tab-icon</a
+                >
+              </div>
+              <div class="class-subtitle">Since</div>
+              <div class="class-subtitle-description">
+                <li>2022</li>
+              </div>
+              <div class="class-subtitle">Authors</div>
+              <div class="class-subtitle-description">
+                <a target="_blank" rel="noopener noreferrer" href="https://github.com/dschach">David Schach</a>,
+                <a target="_blank" rel="noopener noreferrer" href="https://salesforce.stackexchange.com/users/12582/cricketlang">Cricketlang</a>
+              </div>
+              <div class="class-subtitle">Example</div>
+              <pre class="code-example"><code> &lt;div class=&quot;slds-media__figure&quot;&gt; 
+   &lt;span class=&quot;slds-icon_container {!ObjectIconInfo[&#39;iconStyle&#39;]}&quot; title=&quot;{!$ObjectType[&#39;sObjType&#39;].label}&quot;&gt; 
+     &lt;apex:image url=&quot;{!ObjectIconInfo[&#39;iconURL&#39;]}&quot; styleClass=&quot;slds-icon slds-page-header__icon&quot; html-aria-hidden=&quot;true&quot; /&gt; 
+     &lt;span class=&quot;slds-assistive-text&quot;&gt;{!$ObjectType[sObjType].label}&lt;/span&gt; 
+   &lt;/span&gt; 
+ &lt;/div&gt;</code></pre>
+            </div>
+            <div class="subsection properties ActionPlansSectionHeaderController">
+              <h3 class="subsection-title properties">ActionPlansSectionHeaderController Properties</h3>
+              <table class="attributes-table properties">
+                <tr>
+                  <th>Name</th>
+                  <th>Signature</th>
+
+                  <th>Description</th>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L34">
+                      gd
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">private Map&lt;String, Schema.SObjectType&gt; gd</div>
+                  </td>
+
+                  <td class="attribute-description">Lazy load global describe</td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L39">
+                      objectName
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String objectName</div>
+                  </td>
+
+                  <td class="attribute-description">The object name for the Section Header</td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L60">
+                      orgObject
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">private String orgObject</div>
+                  </td>
+
+                  <td class="attribute-description">String to hold actual used object in case of namespaced app</td>
+                </tr>
+              </table>
+            </div>
+            <div class="subsection methods">
+              <h3 class="subsection-title methods">ActionPlansSectionHeaderController Methods</h3>
+              <div class="methods-container">
+                <ul class="methods-toc">
+                  <li class="method public">
+                    <a class="methods-toc__entry" href="#ActionPlansSectionHeaderController.getIsCustom"> getIsCustom () </a>
+
+                    <div class="methods-toc__description">Is this a custom object?</div>
+                  </li>
+                  <li class="method public">
+                    <a class="methods-toc__entry" href="#ActionPlansSectionHeaderController.getObjectIconInfo"> getObjectIconInfo () </a>
+
+                    <div class="methods-toc__description">Map of Icon attribute and value</div>
+                  </li>
+                  <li class="method private">
+                    <a class="methods-toc__entry" href="#ActionPlansSectionHeaderController.isCustom"> isCustom (sObjectName) </a>
+
+                    <div class="methods-toc__description">Given an object name, return if it is a custom object</div>
+                  </li>
+                  <li class="method private">
+                    <a class="methods-toc__entry" href="#ActionPlansSectionHeaderController.retrieveIconForObject"> retrieveIconForObject (sObjectName) </a>
+
+                    <div class="methods-toc__description">
+                      Explores the schema of the soject passed in and finds lightning icon style and image url for sObject If nothing is found, defaults to the custom icon Code
+                      adapted from https://salesforce.stackexchange.com/questions/116688/lightning-get-sobject-tab-icon Thanks to
+                      https://salesforce.stackexchange.com/users/12582/cricketlang
+                    </div>
+                  </li>
+                </ul>
+                <div class="method public">
+                  <h4 class="method-title" id="ActionPlansSectionHeaderController.getIsCustom">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L76">
+                      getIsCustom()
+                    </a>
+                  </h4>
+                  <div class="method-description">Is this a custom object?</div>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">public Boolean getIsCustom()</div>
+                  <div class="method-subtitle">Returns</div>
+                  <div class="method-subtitle-description"><code class="code-inline">Boolean</code> true if custom object</div>
+                  <div class="method-subtitle">See</div>
+                  <div class="method-subtitle-description">
+                    <a href="javascript:void(0)" onclick="goToLocation('ActionPlansSectionHeaderController.html#ActionPlansSectionHeaderController.isCustom')"
+                      >ActionPlansSectionHeaderController.isCustom</a
+                    >
+                  </div>
+                </div>
+                <div class="method public">
+                  <h4 class="method-title" id="ActionPlansSectionHeaderController.getObjectIconInfo">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L67">
+                      getObjectIconInfo()
+                    </a>
+                  </h4>
+                  <div class="method-description">Map of Icon attribute and value</div>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">public Map&lt;String, String&gt; getObjectIconInfo()</div>
+                  <div class="method-subtitle">Returns</div>
+                  <div class="method-subtitle-description"><code class="code-inline">Map&lt;String, String&gt;</code> Key-value pairs\</div>
+                  <div class="method-subtitle">See</div>
+                  <div class="method-subtitle-description">
+                    <a href="javascript:void(0)" onclick="goToLocation('ActionPlansSectionHeaderController.html#ActionPlansSectionHeaderController.retrieveIconForObject')"
+                      >ActionPlansSectionHeaderController.retrieveIconForObject</a
+                    >
+                  </div>
+                </div>
+                <div class="method private">
+                  <h4 class="method-title" id="ActionPlansSectionHeaderController.isCustom">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L85">
+                      isCustom(sObjectName)
+                    </a>
+                  </h4>
+                  <div class="method-description">Given an object name, return if it is a custom object</div>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">private Boolean isCustom(String sObjectName)</div>
+                  <div class="method-subtitle">Parameters</div>
+                  <div class="param-name">sObjectName</div>
+                  <div class="param-type">Type: <code class="code-inline">String</code></div>
+                  <div class="param-description">The name of the SObject</div>
+                  <div class="method-subtitle">Returns</div>
+                  <div class="method-subtitle-description"><code class="code-inline">Boolean</code> Is this object a custom object?</div>
+                </div>
+                <div class="method private">
+                  <h4 class="method-title" id="ActionPlansSectionHeaderController.retrieveIconForObject">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansSectionHeaderController.cls#L100">
+                      retrieveIconForObject(sObjectName)
+                    </a>
+                  </h4>
+                  <div class="method-description">
+                    Explores the schema of the soject passed in and finds lightning icon style and image url for sObject If nothing is found, defaults to the custom icon Code
+                    adapted from https://salesforce.stackexchange.com/questions/116688/lightning-get-sobject-tab-icon Thanks to
+                    https://salesforce.stackexchange.com/users/12582/cricketlang
+                  </div>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">private Map&lt;String, String&gt; retrieveIconForObject(String sObjectName)</div>
+                  <div class="method-subtitle">Parameters</div>
+                  <div class="param-name">sObjectName</div>
+                  <div class="param-type">Type: <code class="code-inline">String</code></div>
+                  <div class="param-description">The sObject to find the icon for</div>
+                  <div class="method-subtitle">Returns</div>
+                  <div class="method-subtitle-description">
+                    <code class="code-inline">Map&lt;String, String&gt;</code> Map of properties about the icon to be consumed by the front end. Returns values for keys:
+                    iconStyle,iconURL
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="footer">
+          <div>
+            <a href="https://github.com/no-stack-dub-sack/apexdox-vs-code" target="_blank" rel="noopener noreferrer"> Powered By ApexDox VS Code </a>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

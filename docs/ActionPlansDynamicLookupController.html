@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SLDS Lookup code documentation</title>
+    <meta charset="UTF-8" />
+    <script type="module" src="./assets/index.js"></script>
+    <script type="module" src="./assets/search-idx.js"></script>
+    <script type="module" src="./assets/search.js"></script>
+    <script charset="UTF-8" src="./assets/highlight.js"></script>
+    <script charset="UTF-8" src="./assets/mark.js"></script>
+    <script charset="UTF-8" src="./assets/lunr.js"></script>
+    <link rel="stylesheet" href="./assets/highlight.css" />
+    <link rel="stylesheet" type="text/css" href="./assets/index.css" />
+    <link rel="shortcut icon" type="image/png" href="./assets/favicon.png" />
+  </head>
+
+  <body>
+    <div id="side-bar">
+      <div id="logo-container">
+        <div class="title">SLDS Lookup code documentation</div>
+        <img src="assets/logo.png" />
+        <div class="subtitle">Documentation for <a target="_blank" rel="noopener noreferrer" href="https://github.com/dschach/slds-lookup">SLDS Lookup</a></div>
+      </div>
+      <div id="search-wrapper">
+        <div class="search-icon"></div>
+        <input id="search-input" type="text" autocomplete="off" placeholder="Search..." />
+      </div>
+      <ul id="search-results" class=""></ul>
+      <div class="navbar">
+        <nav role="navigation">
+          <a class="nav-header" id="home" href="javascript:void(0)" onclick="goToLocation('index.html');"> Home </a>
+          <details id="Miscellaneous" class="group-name">
+            <summary id="header-Miscellaneous" class="nav-header">
+              <span>Miscellaneous</span>
+            </summary>
+            <ul>
+              <!-- menu items -->
+              <li
+                title="ActionPlansDynamicLookupController"
+                id="item-ActionPlansDynamicLookupController"
+                class="nav-item class"
+                onclick="goToLocation('ActionPlansDynamicLookupController.html');">
+                <a tabindex="1" href="javascript:void(0)">ActionPlansDynamicLookupController</a>
+              </li>
+              <li title="SLDSDynamicLookupController" id="item-SLDSDynamicLookupController" class="nav-item class" onclick="goToLocation('SLDSDynamicLookupController.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSDynamicLookupController</a>
+              </li>
+              <li
+                title="SLDSDynamicLookupControllerTest"
+                id="item-SLDSDynamicLookupControllerTest"
+                class="nav-item class"
+                onclick="goToLocation('SLDSDynamicLookupControllerTest.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSDynamicLookupControllerTest</a>
+              </li>
+              <li
+                title="SLDSLookupComponentDemoController"
+                id="item-SLDSLookupComponentDemoController"
+                class="nav-item class"
+                onclick="goToLocation('SLDSLookupComponentDemoController.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSLookupComponentDemoController</a>
+              </li>
+              <li
+                title="SLDSLookupComponentDemoControllerTest"
+                id="item-SLDSLookupComponentDemoControllerTest"
+                class="nav-item class"
+                onclick="goToLocation('SLDSLookupComponentDemoControllerTest.html');">
+                <a tabindex="1" href="javascript:void(0)">SLDSLookupComponentDemoControllerTest</a>
+              </li>
+            </ul>
+          </details>
+          <details id="Utilities" class="group-name">
+            <summary id="header-Utilities" class="nav-header">
+              <span>Utilities</span>
+            </summary>
+            <ul>
+              <!-- menu items -->
+              <li title="ActionPlansUtilities" id="item-ActionPlansUtilities" class="nav-item class" onclick="goToLocation('ActionPlansUtilities.html');">
+                <a tabindex="1" href="javascript:void(0)">ActionPlansUtilities</a>
+              </li>
+            </ul>
+          </details>
+          <details id="Visualforce" class="group-name">
+            <summary id="header-Visualforce" class="nav-header">
+              <span>Visualforce</span>
+            </summary>
+            <ul>
+              <!-- menu items -->
+              <li
+                title="ActionPlansSectionHeaderController"
+                id="item-ActionPlansSectionHeaderController"
+                class="nav-item class"
+                onclick="goToLocation('ActionPlansSectionHeaderController.html');">
+                <a tabindex="1" href="javascript:void(0)">ActionPlansSectionHeaderController</a>
+              </li>
+            </ul>
+          </details>
+        </nav>
+      </div>
+    </div>
+    <table id="content">
+      <tr>
+        <td class="scoping-panel">
+          Show: <input type="checkbox" checked="true" id="cbx-all" onclick="toggleAllScopes(this.checked);" /> <label for="cbx-all">All</label>&nbsp;&nbsp;
+          <input type="checkbox" checked="true" id="cbx-global" onclick="toggleScope('global', this.checked);" />
+          <label for="cbx-global"> global </label>&nbsp;&nbsp;<input type="checkbox" checked="true" id="cbx-public" onclick="toggleScope('public', this.checked);" />
+          <label for="cbx-public"> public </label>&nbsp;&nbsp;<input type="checkbox" checked="true" id="cbx-private" onclick="toggleScope('private', this.checked);" />
+          <label for="cbx-private"> private </label>&nbsp;&nbsp;<input type="checkbox" checked="true" id="cbx-testmethod" onclick="toggleScope('testmethod', this.checked);" />
+          <label for="cbx-testmethod"> testMethod </label>
+        </td>
+      </tr>
+      <tr>
+        <td class="doc-page">
+          <div class="section">
+            <h2 class="class-title top-level-type" id="ActionPlansDynamicLookupController">
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Go to source"
+                class="source-link"
+                href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L12">
+                ActionPlansDynamicLookupController
+              </a>
+            </h2>
+            <div class="class-container">
+              <div class="class-subtitle">Signature</div>
+              <div class="class-annotations">@SuppressWarnings('PMD.ApexDoc')</div>
+              <div class="class-signature">public with sharing class ActionPlansDynamicLookupController</div>
+            </div>
+            <div class="subsection properties ActionPlansDynamicLookupController">
+              <h3 class="subsection-title properties">ActionPlansDynamicLookupController Properties</h3>
+              <table class="attributes-table properties">
+                <tr>
+                  <th>Name</th>
+                  <th>Signature</th>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L71">
+                      displayPattern
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String displayPattern</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L69">
+                      displayValue
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String displayValue</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L70">
+                      fieldApiNames
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String fieldApiNames</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L73">
+                      filters
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String filters</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L13">
+                      headerController
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">private ActionPlansSectionHeaderController headerController</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L45">
+                      label
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String label</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L20">
+                      objectName
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String objectName</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L72">
+                      photoValue
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String photoValue</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L53">
+                      setField
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String setField</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L68">
+                      uniqueComponentId
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String uniqueComponentId</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="subsection methods">
+              <h3 class="subsection-title methods">ActionPlansDynamicLookupController Constructors</h3>
+              <div class="methods-container">
+                <ul class="methods-toc">
+                  <li class="method public">
+                    <a class="methods-toc__entry" href="#ActionPlansDynamicLookupController.ActionPlansDynamicLookupController"> ActionPlansDynamicLookupController () </a>
+                  </li>
+                </ul>
+                <div class="method public">
+                  <h4 class="method-title" id="ActionPlansDynamicLookupController.ActionPlansDynamicLookupController">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L15">
+                      ActionPlansDynamicLookupController()
+                    </a>
+                  </h4>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">public ActionPlansDynamicLookupController()</div>
+                </div>
+              </div>
+            </div>
+            <div class="subsection methods">
+              <h3 class="subsection-title methods">ActionPlansDynamicLookupController Methods</h3>
+              <div class="methods-container">
+                <ul class="methods-toc">
+                  <li class="method private">
+                    <a class="methods-toc__entry" href="#ActionPlansDynamicLookupController.createWhereClauseFromFilters"> createWhereClauseFromFilters (queryFilters) </a>
+                  </li>
+                  <li class="method public">
+                    <a class="methods-toc__entry" href="#ActionPlansDynamicLookupController.getIconURL"> getIconURL () </a>
+                  </li>
+                  <li class="method public">
+                    <a class="methods-toc__entry" href="#ActionPlansDynamicLookupController.getObjectIconInfo"> getObjectIconInfo () </a>
+                  </li>
+                  <li class="method public">
+                    <a class="methods-toc__entry" href="#ActionPlansDynamicLookupController.search">
+                      search (objectName, displayFieldNames, fieldsPattern, searchText, recordId, queryFilters)
+                    </a>
+
+                    <div class="methods-toc__description">Remote action method to send list of records</div>
+                  </li>
+                </ul>
+                <div class="method private">
+                  <h4 class="method-title" id="ActionPlansDynamicLookupController.createWhereClauseFromFilters">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L140">
+                      createWhereClauseFromFilters(queryFilters)
+                    </a>
+                  </h4>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">private static String createWhereClauseFromFilters(String queryFilters)</div>
+                </div>
+                <div class="method public">
+                  <h4 class="method-title" id="ActionPlansDynamicLookupController.getIconURL">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L29">
+                      getIconURL()
+                    </a>
+                  </h4>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">public String getIconURL()</div>
+                </div>
+                <div class="method public">
+                  <h4 class="method-title" id="ActionPlansDynamicLookupController.getObjectIconInfo">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L41">
+                      getObjectIconInfo()
+                    </a>
+                  </h4>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">public Map&lt;String, String&gt; getObjectIconInfo()</div>
+                </div>
+                <div class="method public">
+                  <h4 class="method-title" id="ActionPlansDynamicLookupController.search">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L81">
+                      search(objectName, displayFieldNames, fieldsPattern, searchText, recordId, queryFilters)
+                    </a>
+                  </h4>
+                  <div class="method-description">Remote action method to send list of records</div>
+                  <div class="method-subtitle">Signature</div>
+                  <div class="method-annotations">@RemoteAction</div>
+                  <div class="method-signature">
+                    public static List&lt;Wrapper&gt; search(String objectName, String displayFieldNames, String fieldsPattern, String searchText, String recordId, String
+                    queryFilters)
+                  </div>
+                  <div class="method-subtitle">Parameters</div>
+                  <div class="param-name">searchText</div>
+                  <div class="param-type">Type: <code class="code-inline">String</code></div>
+                  <div class="method-subtitle">Returns</div>
+                  <div class="method-subtitle-description">List&lt;Wrapper&gt;</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="class-title" id="ActionPlansDynamicLookupController.Wrapper">
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Go to source"
+                class="source-link"
+                href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L152">
+                ActionPlansDynamicLookupController.Wrapper
+              </a>
+            </h2>
+            <div class="class-container">
+              <div class="class-description">WRAPPER **************************************</div>
+              <div class="class-subtitle">Signature</div>
+
+              <div class="class-signature">public class Wrapper</div>
+            </div>
+            <div class="subsection properties ActionPlansDynamicLookupController_Wrapper">
+              <h3 class="subsection-title properties">ActionPlansDynamicLookupController.Wrapper Properties</h3>
+              <table class="attributes-table properties">
+                <tr>
+                  <th>Name</th>
+                  <th>Signature</th>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L154">
+                      displayValue
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String displayValue</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L155">
+                      photoUrl
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public String photoUrl</div>
+                  </td>
+                </tr>
+                <tr class="property">
+                  <td class="attribute-name">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L153">
+                      recordId
+                    </a>
+                  </td>
+                  <td>
+                    <div class="attribute-signature">public Id recordId</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="subsection methods">
+              <h3 class="subsection-title methods">ActionPlansDynamicLookupController.Wrapper Constructors</h3>
+              <div class="methods-container">
+                <ul class="methods-toc">
+                  <li class="method public">
+                    <a class="methods-toc__entry" href="#ActionPlansDynamicLookupController.Wrapper.Wrapper"> Wrapper (recordId, displayValue, photoUrl) </a>
+                  </li>
+                </ul>
+                <div class="method public">
+                  <h4 class="method-title" id="ActionPlansDynamicLookupController.Wrapper.Wrapper">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Go to source"
+                      class="source-link"
+                      href="https://github.com/dschach/slds-lookup/tree/main/force-app/main/default/classes/force-app/main/default/classes/ActionPlansDynamicLookupController.cls#L156">
+                      Wrapper(recordId, displayValue, photoUrl)
+                    </a>
+                  </h4>
+                  <div class="method-subtitle">Signature</div>
+
+                  <div class="method-signature">public Wrapper(Id recordId, String displayValue, String photoUrl)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="footer">
+          <div>
+            <a href="https://github.com/no-stack-dub-sack/apexdox-vs-code" target="_blank" rel="noopener noreferrer"> Powered By ApexDox VS Code </a>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
