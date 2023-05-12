@@ -1,5 +1,11 @@
+/**
+ * Lookup controller
+ *
+ * @author
+ * @since
+ */
 public inherited sharing class SLDSDynamicLookupController {
-	/*
+	/**
 	 * public variables
 	 **/
 	public String objectName {
@@ -52,12 +58,19 @@ public inherited sharing class SLDSDynamicLookupController {
 	public String photoValue { get; set; }
 	public String filters { get; set; }
 
+	@RemoteAction
 	/**
 	 * Remote action method to send list of records
-	 * @param  searchText
-	 * @return  List<Wrapper>
+	 *
+	 * @param objectName
+	 * @param displayFieldNames
+	 * @param fieldsPattern
+	 * @param photoValue
+	 * @param searchText
+	 * @param recordId
+	 * @param queryFilters
+	 * @return                  `List<Wrapper>`
 	 */
-	@RemoteAction
 	public static List<Wrapper> search(
 		String objectName,
 		String displayFieldNames,
@@ -151,10 +164,20 @@ public inherited sharing class SLDSDynamicLookupController {
 	/*************************************************************************
 	 ******************************* WRAPPER **************************************
 	 ****************************************************************************/
+	/**
+	 * Wrapper class
+	 */
 	public class Wrapper {
 		public Id recordId { get; set; }
 		public String displayValue { get; set; }
 		public String photoUrl { get; set; }
+		/**
+		 * Constructor
+		 *
+		 * @param recordId     Record Id
+		 * @param displayValue Text to show
+		 * @param photoUrl     Image URL
+		 */
 		public Wrapper(Id recordId, String displayValue, String photoUrl) {
 			this.recordId = recordId;
 			this.displayValue = displayValue;

@@ -10,7 +10,6 @@
 	"singleAttributePerLine": false,
 	"apexStandalonePort": 2118,
 	"apexStandaloneHost": "localhost",
-	"apexStandaloneParser": "built-in",
 	"overrides": [
 		{
 			"files": "**/lwc/**/*.html",
