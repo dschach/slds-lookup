@@ -19,7 +19,7 @@ jobs:
     steps:
       # Checkout the source code
       - name: 'Checkout source code'
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
       # Cache node_modules to speed up the process
       - name: 'Restore node_modules cache'
@@ -59,7 +59,7 @@ jobs:
     steps:
       # Checkout the source code
       - name: 'Checkout source code'
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
       - name: 'Use latest PMD version'
         run: |
