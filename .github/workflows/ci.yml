@@ -65,7 +65,8 @@ jobs:
         run: |
           VERSION=$(curl -s https://api.github.com/repos/pmd/pmd/releases/latest | grep '.tag_name' | sed 's:.*/::' | sed 's:",::')
           echo $VERSION
-          echo -n $VERSION > pmd/pmd-version.txt
+          # The API call can return nothing (rate limit). Then keep the pinned version.
+          if [ -n "$VERSION" ]; then echo -n "$VERSION" > pmd/pmd-version.txt; fi
 
       # Install PMD
       - name: 'Install PMD'
