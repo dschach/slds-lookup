@@ -24,15 +24,19 @@ jobs:
       - name: 'Install PMD'
         run: |
           PMD_VERSION=$(curl -s https://api.github.com/repos/pmd/pmd/releases/latest | grep '.tag_name' | sed 's:.*/::' | sed 's:",::')
-          wget https://github.com/pmd/pmd/releases/download/pmd_releases%2F$PMD_VERSION/pmd-bin-$PMD_VERSION.zip
-          unzip pmd-bin-$PMD_VERSION.zip -d ~
+          # The API call can return nothing (rate limit). Then use the pinned version.
+          PMD_VERSION=${PMD_VERSION:-$(cat pmd/pmd-version.txt)}
+          wget https://github.com/pmd/pmd/releases/download/pmd_releases%2F$PMD_VERSION/pmd-dist-$PMD_VERSION-bin.zip
+          unzip -q pmd-dist-$PMD_VERSION-bin.zip -d ~
           mv ~/pmd-bin-$PMD_VERSION ~/pmd
-          ~/pmd/bin/run.sh pmd --version
+          ~/pmd/bin/pmd --version
 
       # Run PMD scan
       - name: 'Run PMD scan'
-        run: ~/pmd/bin/run.sh pmd -d force-app -R pmd/deployRules.xml -f text --cache .pmdCache --minimum-priority 2
+        run: ~/pmd/bin/pmd check --no-progress -d force-app -R pmd/deployRules.xml -f text --cache .pmdCache --minimum-priority 2
   test-run:
+    # Disabled: this job creates a scratch org.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     needs: check-pmd
 
