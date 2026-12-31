@@ -8,7 +8,7 @@ public class SLDSLookupComponentDemoController {
 	 **/
 	public SLDSLookupComponentDemoController() {
 		a = new Account(Name = 'test Acct');
-		con = new Contact(Account = a);
+		con = new Contact();
 	}
 
 	/**
