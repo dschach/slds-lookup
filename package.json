@@ -47,7 +47,7 @@
 		"auto-changelog": "^2.7.0",
 		"eslint": "^8.46.0",
 		"eslint-plugin-import": "^2.28.0",
-		"eslint-plugin-jest": "^29.18.14",
+		"eslint-plugin-jest": "^29.18.15",
 		"fx": "^40.0.2",
 		"husky": "^8.0.3",
 		"lint-staged": "^17.7.1",
