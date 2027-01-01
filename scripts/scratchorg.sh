@@ -2,19 +2,19 @@
 
 # Install script
 echo "Cleaning previous scratch org..."
-sfdx force:org:delete -p -u SldsLookup
+sf org delete scratch --no-prompt --target-org SldsLookup
 
 echo "Creating new scratch org"
-sfdx force:org:create --definitionfile config/project-scratch-def.json --setalias SldsLookup --nonamespace --setdefaultusername --noancestors --durationdays 21
+sf org create scratch --definition-file config/project-scratch-def.json --alias SldsLookup --no-namespace --set-default --no-ancestors --duration-days 21
 
 # For use with blank scratch org
 echo "Deploying metadata"
-sfdx force:source:push
-#sfdx force:source:deploy -p force-app --tracksource
+sf project deploy start
+#sf project deploy start --source-dir force-app
 
 # To install sample action plan template
 #echo "Loading sample data"
-#sfdx force:apex:execute -f ./data/sample-data.apex
+#sf apex run --file ./data/sample-data.apex
 
 echo "opening org"
-sfdx force:org:open
+sf org open
