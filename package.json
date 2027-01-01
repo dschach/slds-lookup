@@ -39,7 +39,7 @@
 		"readmeChange": ". doc-assets/onreadmechange.sh"
 	},
 	"devDependencies": {
-		"@lwc/eslint-plugin-lwc": "^1.6.3",
+		"@lwc/eslint-plugin-lwc": "^3.5.0",
 		"@prettier/plugin-xml": "^3.4.2",
 		"@salesforce/eslint-config-lwc": "^3.5.2",
 		"@salesforce/eslint-plugin-lightning": "^1.0.0",
