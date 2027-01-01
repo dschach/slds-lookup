@@ -2,15 +2,7 @@
 
 # For use with developer edition or playground
 echo "Pushing source..."
-sfdx force:source:deploy -p force-app --tracksource
-
-# To install sample action plan template
-echo "Adding sample data"
-sfdx force:apex:execute -f ./data/sample-data.apex
-
-# To install sample Flow and other metadata
-echo "deploying sample metadata"
-sfdx force:source:deploy -p force-app --tracksource
+sf project deploy start --source-dir force-app
 
 echo "opening org..."
-sfdx force:org:open
+sf org open

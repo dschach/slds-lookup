@@ -9,58 +9,35 @@
 		"url": "git+https://github.com/dschach/slds-lookup"
 	},
 	"scripts": {
-		"lint": "npm run lint:lwc && npm run lint:aura",
-		"lint:aura": "eslint **/aura/**",
-		"lint:lwc": "eslint **/lwc/**",
-		"test": "npm run test:unit",
-		"test:apex": "rm testresults/* && sfdx force:apex:test:run --testlevel RunLocalTests -d testresults --resultformat human --codecoverage",
-		"test:unit": "sfdx-lwc-jest",
-		"test:unit:watch": "sfdx-lwc-jest --watch",
-		"test:unit:debug": "sfdx-lwc-jest --debug",
-		"test:unit:coverage": "sfdx-lwc-jest --coverage",
-		"apex:local:start": "node node_modules/prettier-plugin-apex/dist/bin/start-apex-server.js",
-		"apex:local:stop": "node node_modules/prettier-plugin-apex/dist/bin/stop-apex-server.js",
-		"apex:test:local": "rm -rf testresults && sfdx force:apex:test:run -l RunLocalTests -d testresults -r human -c",
+		"test:apex": "rm testresults/* && sf apex run test --test-level RunLocalTests --output-dir testresults --result-format human --code-coverage",
+		"apex:test:local": "rm -rf testresults && sf apex run test --test-level RunLocalTests --output-dir testresults --result-format human --code-coverage",
 		"pmd:scan:csv": "$HOME/pmd/bin/pmd check --no-progress -d force-app -R pmd/ruleset.xml -f csv -r pmd/pmd.csv --cache .pmdCache --relativize-paths-with force-app",
 		"pmd:scan:deploy:csv": "$HOME/pmd/bin/pmd check --no-progress -d force-app -R pmd/deployRules.xml -f csv -r pmd/deploy.csv --cache .pmdCache --relativize-paths-with force-app",
-		"prettier:apex:local": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser built-in --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
+		"prettier:apex": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser native --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
 		"cleanup:docs": "prettier --write \"docs/*.html\"",
 		"prettier:package": "prettier --write \"force-app/**/*.{cls,component,page,trigger}\"",
-		"prettier:verify:apex:local": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser built-in --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
+		"prettier:verify:apex": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser native --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
 		"prettier:verify": "prettier --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
 		"prettier": "prettier --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
-		"postinstall": "husky install",
 		"scratchorg": ". scripts/scratchorg.sh",
-		"prepare": "husky install",
+		"prepare": "husky",
 		"pre-commit": "lint-staged",
-		"setdevhub": "sfdx config:set defaultdevhubusername=x2od",
-		"version": "auto-changelog && git add CHANGELOG.md",
+		"setdevhub": "sf config set target-dev-hub=x2od",
 		"updateHighlight": ". scripts/updateHighlight.sh",
-		"readmeChange": ". doc-assets/onreadmechange.sh"
+		"readmeChange": ". doc-assets/onReadMeChange.sh"
 	},
 	"devDependencies": {
-		"@lwc/eslint-plugin-lwc": "^1.6.3",
 		"@prettier/plugin-xml": "^3.4.2",
-		"@salesforce/eslint-config-lwc": "^3.5.2",
-		"@salesforce/eslint-plugin-lightning": "^1.0.0",
-		"@salesforce/sfdx-lwc-jest": "^8.0.2",
-		"auto-changelog": "^2.7.0",
-		"eslint": "^8.46.0",
-		"eslint-plugin-import": "^2.28.0",
-		"eslint-plugin-jest": "^29.18.14",
 		"fx": "^40.0.2",
-		"husky": "^8.0.3",
+		"husky": "^9.1.7",
 		"lint-staged": "^17.7.1",
-		"marked": "^18.4.4",
-		"prettier": "^3.0.1",
-		"prettier-plugin-apex": "^2.0.1"
+		"marked": "^18.4.5",
+		"prettier": "^3.10.3",
+		"prettier-plugin-apex": "^3.0.0"
 	},
 	"lint-staged": {
 		"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}": [
 			"prettier --write"
-		],
-		"force-app/**/{aura,lwc}/**": [
-			"eslint"
 		],
 		"docs/assets/*.css": [
 			"prettier --write"

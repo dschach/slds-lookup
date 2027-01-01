@@ -6,14 +6,8 @@
 
 package.xml
 
-# LWC configuration files
-**lwc/jsconfig.json
 jsconfig.json
 **/jsconfig.json
-**/.eslintrc.json
-
-# LWC Jest
-**/__tests__/**
 
 # Local Metadata
 **quickActions**
@@ -178,3 +172,4 @@ Read Only.profile
 src
 metadata
 sfdx-out
+**/.eslintrc.json

@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 
-printf '<link href="assets/styling.css" rel="stylesheet" />' > "doc-assets/readme.html"
-echo >> "doc-assets/readme.html"
-npx marked -i README.md --breaks >> "doc-assets/readme.html"
+printf '<link href="assets/styling.css" rel="stylesheet" />' > "doc-assets/README.html"
+echo >> "doc-assets/README.html"
+npx marked -i README.md --breaks >> "doc-assets/README.html"
 
 # sed -i '' 's|/images/|/assets/|g' doc-assets/README.html
 

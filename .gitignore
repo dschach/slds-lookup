@@ -7,15 +7,12 @@
 .sf/
 .localdevserver/
 
-# LWC VSCode autocomplete
-**/lwc/jsconfig.json
 jsconfig.json
 
 # VS Code project settings
 # .vscode/*
 # !.vscode/extensions.json
 
-# LWC Jest coverage reports
 coverage/
 
 # SOQL Query Results
@@ -39,9 +36,6 @@ yarn-error.log*
 
 # Dependency directories
 node_modules/
-
-# Eslint cache
-.eslintcache
 
 # MacOS system files
 **/.DS_Store
