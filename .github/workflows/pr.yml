@@ -20,12 +20,12 @@ jobs:
       - name: 'Checkout source code'
         uses: actions/checkout@v7
 
-      # Install PMD
+      # Install the latest PMD release
       - name: 'Install PMD'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          PMD_VERSION=$(curl -s https://api.github.com/repos/pmd/pmd/releases/latest | grep '.tag_name' | sed 's:.*/::' | sed 's:",::')
-          # The API call can return nothing (rate limit). Then use the pinned version.
-          PMD_VERSION=${PMD_VERSION:-$(cat pmd/pmd-version.txt)}
+          PMD_VERSION=$(gh api repos/pmd/pmd/releases/latest --jq '.tag_name | ltrimstr("pmd_releases/")')
           wget https://github.com/pmd/pmd/releases/download/pmd_releases%2F$PMD_VERSION/pmd-dist-$PMD_VERSION-bin.zip
           unzip -q pmd-dist-$PMD_VERSION-bin.zip -d ~
           mv ~/pmd-bin-$PMD_VERSION ~/pmd
