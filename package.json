@@ -24,7 +24,7 @@
 		"pre-commit": "lint-staged",
 		"setdevhub": "sf config set target-dev-hub=x2od",
 		"updateHighlight": ". scripts/updateHighlight.sh",
-		"readmeChange": ". doc-assets/onreadmechange.sh"
+		"readmeChange": ". doc-assets/onReadMeChange.sh"
 	},
 	"devDependencies": {
 		"@prettier/plugin-xml": "^3.4.2",

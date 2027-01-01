@@ -17,7 +17,7 @@ engine:
     - private
     #- webService
     - testMethod
-  homePagePath: '${workspaceFolder}/doc-assets/readme.html'
+  homePagePath: '${workspaceFolder}/doc-assets/README.html'
   #pages:
   #- '${workspaceFolder}/doc-assets/Installation.html'
   assets:
