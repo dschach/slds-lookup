@@ -14,7 +14,7 @@ on:
 
 # Jobs to be executed
 jobs:
-  format-lint:
+  format:
     runs-on: ubuntu-latest
     steps:
       # Checkout the source code
@@ -31,7 +31,7 @@ jobs:
           restore-keys: |
             npm-${{ env.cache-name }}-
             npm-
-      # Install npm dependencies for Prettier and Jest
+      # Install npm dependencies for Prettier
       - name: 'Install npm dependencies'
         if: steps.cache-npm.outputs.cache-hit != 'true'
         run: npm ci
@@ -41,7 +41,7 @@ jobs:
         run: npm run prettier:verify:apex
   pmd-analysis:
     runs-on: ubuntu-latest
-    needs: format-lint
+    needs: format
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
       # Checkout the source code
