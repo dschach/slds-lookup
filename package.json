@@ -29,9 +29,8 @@
 		"prettier:verify:apex:local": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser built-in --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
 		"prettier:verify": "prettier --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
 		"prettier": "prettier --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
-		"postinstall": "husky install",
 		"scratchorg": ". scripts/scratchorg.sh",
-		"prepare": "husky install",
+		"prepare": "husky",
 		"pre-commit": "lint-staged",
 		"setdevhub": "sfdx config:set defaultdevhubusername=x2od",
 		"version": "auto-changelog && git add CHANGELOG.md",
@@ -39,21 +38,21 @@
 		"readmeChange": ". doc-assets/onreadmechange.sh"
 	},
 	"devDependencies": {
-		"@lwc/eslint-plugin-lwc": "^1.6.3",
+		"@lwc/eslint-plugin-lwc": "^3.5.0",
 		"@prettier/plugin-xml": "^3.4.2",
-		"@salesforce/eslint-config-lwc": "^3.5.2",
-		"@salesforce/eslint-plugin-lightning": "^1.0.0",
+		"@salesforce/eslint-config-lwc": "^4.1.2",
+		"@salesforce/eslint-plugin-lightning": "^2.0.0",
 		"@salesforce/sfdx-lwc-jest": "^8.0.2",
 		"auto-changelog": "^2.7.0",
-		"eslint": "^8.46.0",
-		"eslint-plugin-import": "^2.28.0",
-		"eslint-plugin-jest": "^29.18.14",
+		"eslint": "^9",
+		"eslint-plugin-import": "^2.32.0",
+		"eslint-plugin-jest": "^29.19.0",
 		"fx": "^40.0.2",
-		"husky": "^8.0.3",
+		"husky": "^9.1.7",
 		"lint-staged": "^17.7.1",
-		"marked": "^18.4.4",
-		"prettier": "^3.0.1",
-		"prettier-plugin-apex": "^2.0.1"
+		"marked": "^18.4.5",
+		"prettier": "^3.10.3",
+		"prettier-plugin-apex": "^3.0.0"
 	},
 	"lint-staged": {
 		"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}": [
