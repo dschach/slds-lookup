@@ -42,7 +42,7 @@
 		"@lwc/eslint-plugin-lwc": "^1.6.3",
 		"@prettier/plugin-xml": "^3.4.2",
 		"@salesforce/eslint-config-lwc": "^3.5.2",
-		"@salesforce/eslint-plugin-lightning": "^1.0.0",
+		"@salesforce/eslint-plugin-lightning": "^2.0.0",
 		"@salesforce/sfdx-lwc-jest": "^8.0.2",
 		"auto-changelog": "^2.7.0",
 		"eslint": "^8.46.0",
