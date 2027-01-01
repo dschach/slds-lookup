@@ -27,6 +27,6 @@
 	"force.showApexJavadocDescriptionTag": false,
 	"html.format.maxPreserveNewLines": 2,
 	"prettier.configPath": ".prettierrc",
-
-	"salesforcedx-vscode-core.push-or-deploy-on-save.enabled": true
+	"salesforcedx-vscode-core.push-or-deploy-on-save.enabled": true,
+	"xml.preferences.showSchemaDocumentationType": "all"
 }
