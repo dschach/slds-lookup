@@ -172,3 +172,4 @@ Read Only.profile
 src
 metadata
 sfdx-out
+**/.eslintrc.json
