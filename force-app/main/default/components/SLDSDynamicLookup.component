@@ -86,7 +86,18 @@
 							role="combobox"
 							aria-expanded="true"
 							aria-activedescendant=""
-							onkeyup="keyPressedOnLookup('{!uniqueComponentId}','{!ObjectApiName}', '{!DisplayFieldApiNames}', '{!DisplayFieldsPattern}','{!Photo}','{!objectLabelPlural}', '{!filters}', '{!$RemoteAction.SLDSDynamicLookupController.search}')"
+							onkeyup="
+								keyPressedOnLookup(
+									'{!uniqueComponentId}',
+									'{!ObjectApiName}',
+									'{!DisplayFieldApiNames}',
+									'{!DisplayFieldsPattern}',
+									'{!Photo}',
+									'{!objectLabelPlural}',
+									'{!filters}',
+									'{!$RemoteAction.SLDSDynamicLookupController.search}'
+								)
+							"
 							placeholder="Search {!objectLabelPlural}" />
 					</div>
 				</div>

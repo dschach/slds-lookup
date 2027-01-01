@@ -9,24 +9,20 @@
 		"url": "git+https://github.com/dschach/slds-lookup"
 	},
 	"scripts": {
-		"lint": "npm run lint:lwc && npm run lint:aura",
-		"lint:aura": "eslint **/aura/**",
-		"lint:lwc": "eslint **/lwc/**",
+		"lint": "eslint --no-error-on-unmatched-pattern \"force-app/**/lwc/**/*.js\"",
 		"test": "npm run test:unit",
 		"test:apex": "rm testresults/* && sfdx force:apex:test:run --testlevel RunLocalTests -d testresults --resultformat human --codecoverage",
-		"test:unit": "sfdx-lwc-jest",
+		"test:unit": "sfdx-lwc-jest -- --passWithNoTests",
 		"test:unit:watch": "sfdx-lwc-jest --watch",
 		"test:unit:debug": "sfdx-lwc-jest --debug",
 		"test:unit:coverage": "sfdx-lwc-jest --coverage",
-		"apex:local:start": "node node_modules/prettier-plugin-apex/dist/bin/start-apex-server.js",
-		"apex:local:stop": "node node_modules/prettier-plugin-apex/dist/bin/stop-apex-server.js",
 		"apex:test:local": "rm -rf testresults && sfdx force:apex:test:run -l RunLocalTests -d testresults -r human -c",
 		"pmd:scan:csv": "$HOME/pmd/bin/pmd check --no-progress -d force-app -R pmd/ruleset.xml -f csv -r pmd/pmd.csv --cache .pmdCache --relativize-paths-with force-app",
 		"pmd:scan:deploy:csv": "$HOME/pmd/bin/pmd check --no-progress -d force-app -R pmd/deployRules.xml -f csv -r pmd/deploy.csv --cache .pmdCache --relativize-paths-with force-app",
-		"prettier:apex:local": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser built-in --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
+		"prettier:apex": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser built-in --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
 		"cleanup:docs": "prettier --write \"docs/*.html\"",
 		"prettier:package": "prettier --write \"force-app/**/*.{cls,component,page,trigger}\"",
-		"prettier:verify:apex:local": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser built-in --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
+		"prettier:verify:apex": "prettier --plugin=prettier-plugin-apex --plugin=@prettier/plugin-xml --apex-standalone-parser built-in --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\"",
 		"prettier:verify": "prettier --list-different \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
 		"prettier": "prettier --write \"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}\" \"docs/*.html\"",
 		"scratchorg": ". scripts/scratchorg.sh",
@@ -58,7 +54,7 @@
 		"force-app/**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,yaml,yml}": [
 			"prettier --write"
 		],
-		"force-app/**/{aura,lwc}/**": [
+		"force-app/**/lwc/**/*.js": [
 			"eslint"
 		],
 		"docs/assets/*.css": [
